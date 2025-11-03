@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="WorkHours7.Controls.TimePicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:WorkHours7.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="50"
+             d:DesignWidth="300"
+             Background="Transparent"
+             BorderBrush="LightGray"
+             LostFocus="TimePicker_OnLostFocus">
+    <UserControl.Template>
+        <ControlTemplate
+            TargetType="UserControl">
+            <!-- ReSharper disable once Xaml.BindingWithContextNotResolved -->
+            <Border
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}}"
+                Padding="0">
+                <Border.Style>
+                    <Style
+                        TargetType="Border">
+                        <Setter
+                            Property="Background"
+                            Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Setter
+                            Property="BorderBrush"
+                            Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}"></Setter>
+
+                        <Style.Triggers>
+                            <DataTrigger
+                                Binding="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}"
+                                Value="True">
+                                <Setter
+                                    Property="BorderBrush"
+                                    Value="{StaticResource AccentLightBrush}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource TemplatedParent}}"
+                                Value="True">
+                                <Setter
+                                    Property="BorderBrush"
+                                    Value="{StaticResource AccentLightBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <ContentPresenter />
+            </Border>
+        </ControlTemplate>
+    </UserControl.Template>
+    <Grid 
+        DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=controls:TimePicker}}">
+        <Grid.Resources>
+            <Style 
+                TargetType="controls:RoundedTextBox"
+                BasedOn="{StaticResource {x:Type controls:RoundedTextBox}}">
+                <EventSetter 
+                    Event="GotFocus"
+                    Handler="TextBox_OnGotFocus" />
+                <EventSetter 
+                    Event="PreviewMouseLeftButtonDown"
+                    Handler="TextBox_OnPreviewMouseLeftButtonDown" />
+
+                <Setter 
+                    Property="Foreground"
+                    Value="{Binding Foreground}" />
+                <Setter
+                    Property="HorizontalAlignment"
+                    Value="Stretch" />
+                <Setter
+                    Property="HorizontalContentAlignment"
+                    Value="Center" />
+                <Setter 
+                    Property="TextAlignment"
+                    Value="Center" />
+                <Setter 
+                    Property="Padding"
+                    Value="{Binding Padding}" />
+                <Setter 
+                    Property="VerticalAlignment"
+                    Value="Center" />
+                <Setter 
+                    Property="VerticalContentAlignment"
+                    Value="Center" />
+            </Style>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition  />
+            <ColumnDefinition 
+                Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <controls:RoundedTextBox
+            x:Name="TxbHours"
+            Grid.Column="0"
+            Background="Transparent"
+            Foreground="{Binding Foreground}"
+            Padding="5, .5, 1, .5"
+            TextAlignment="Center" 
+            PreviewKeyDown="TxbHours_OnPreviewKeyDown" 
+            PreviewMouseWheel="TxbHours_OnPreviewMouseWheel" 
+            PreviewTextInput="TxbHours_OnPreviewTextInput" 
+            DataObject.Pasting="TxbHours_OnPasting"/>
+        <TextBlock 
+            Grid.Column="1"
+            Text=":"
+            VerticalAlignment="Center" />
+        <controls:RoundedTextBox
+            x:Name="TxbMinutes"
+            Grid.Column="2"
+            Foreground="{Binding Foreground}"
+            Padding="1, .5, 5, .5"
+            TextAlignment="Center"
+            PreviewKeyDown="TxbMinutes_OnPreviewKeyDown"
+            PreviewMouseWheel="TxbMinutes_OnPreviewMouseWheel"
+            PreviewTextInput="TxbMinutes_OnPreviewTextInput"
+            DataObject.Pasting="TxbMinutes_OnPasting" />
+    </Grid>
+</UserControl>

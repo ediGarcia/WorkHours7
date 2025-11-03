@@ -1,0 +1,237 @@
+﻿[*.cs]
+
+# CS8618: Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+dotnet_diagnostic.CS8618.severity = none
+
+# CS8602: Dereference of a possibly null reference.
+dotnet_diagnostic.CS8602.severity = none
+
+[*.cs]
+#### Naming styles ####
+
+# Naming rules
+
+dotnet_naming_rule.interface_should_be_começa_com_i.severity = warning
+dotnet_naming_rule.interface_should_be_começa_com_i.symbols = interface
+dotnet_naming_rule.interface_should_be_começa_com_i.style = começa_com_i
+
+dotnet_naming_rule.tipos_should_be_pascal_case.severity = warning
+dotnet_naming_rule.tipos_should_be_pascal_case.symbols = tipos
+dotnet_naming_rule.tipos_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.membros_sem_campo_should_be_pascal_case.severity = warning
+dotnet_naming_rule.membros_sem_campo_should_be_pascal_case.symbols = membros_sem_campo
+dotnet_naming_rule.membros_sem_campo_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.propriedade_should_be_pascal_case.severity = warning
+dotnet_naming_rule.propriedade_should_be_pascal_case.symbols = propriedade
+dotnet_naming_rule.propriedade_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.classe_should_be_pascal_case.severity = warning
+dotnet_naming_rule.classe_should_be_pascal_case.symbols = classe
+dotnet_naming_rule.classe_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.constante_should_be_pascal_case.severity = warning
+dotnet_naming_rule.constante_should_be_pascal_case.symbols = constante
+dotnet_naming_rule.constante_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.campo_privado_ou_estático_interno_should_be_pascal_case.severity = warning
+dotnet_naming_rule.campo_privado_ou_estático_interno_should_be_pascal_case.symbols = campo_privado_ou_estático_interno
+dotnet_naming_rule.campo_privado_ou_estático_interno_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.campo_estático_should_be_pascal_case.severity = warning
+dotnet_naming_rule.campo_estático_should_be_pascal_case.symbols = campo_estático
+dotnet_naming_rule.campo_estático_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.campo_protegido_ou_público_should_be_pascal_case.severity = warning
+dotnet_naming_rule.campo_protegido_ou_público_should_be_pascal_case.symbols = campo_protegido_ou_público
+dotnet_naming_rule.campo_protegido_ou_público_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.campo_privado_ou_interno_should_be_underline_pascal_case.severity = warning
+dotnet_naming_rule.campo_privado_ou_interno_should_be_underline_pascal_case.symbols = campo_privado_ou_interno
+dotnet_naming_rule.campo_privado_ou_interno_should_be_underline_pascal_case.style = underline_pascal_case
+
+# Symbol specifications
+
+dotnet_naming_symbols.interface.applicable_kinds = interface
+dotnet_naming_symbols.interface.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.interface.required_modifiers = 
+
+dotnet_naming_symbols.tipos.applicable_kinds = class, struct, interface, enum
+dotnet_naming_symbols.tipos.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.tipos.required_modifiers = 
+
+dotnet_naming_symbols.membros_sem_campo.applicable_kinds = property, event, method
+dotnet_naming_symbols.membros_sem_campo.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.membros_sem_campo.required_modifiers = 
+
+dotnet_naming_symbols.propriedade.applicable_kinds = property
+dotnet_naming_symbols.propriedade.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.propriedade.required_modifiers = 
+
+dotnet_naming_symbols.classe.applicable_kinds = class
+dotnet_naming_symbols.classe.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.classe.required_modifiers = 
+
+dotnet_naming_symbols.constante.applicable_kinds = field
+dotnet_naming_symbols.constante.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.constante.required_modifiers = const
+
+dotnet_naming_symbols.campo_privado_ou_estático_interno.applicable_kinds = field
+dotnet_naming_symbols.campo_privado_ou_estático_interno.applicable_accessibilities = internal, private
+dotnet_naming_symbols.campo_privado_ou_estático_interno.required_modifiers = static
+
+dotnet_naming_symbols.campo_estático.applicable_kinds = field
+dotnet_naming_symbols.campo_estático.applicable_accessibilities = public, internal, private, protected, protected_internal
+dotnet_naming_symbols.campo_estático.required_modifiers = static
+
+dotnet_naming_symbols.campo_protegido_ou_público.applicable_kinds = field
+dotnet_naming_symbols.campo_protegido_ou_público.applicable_accessibilities = public, protected
+dotnet_naming_symbols.campo_protegido_ou_público.required_modifiers = 
+
+dotnet_naming_symbols.campo_privado_ou_interno.applicable_kinds = field
+dotnet_naming_symbols.campo_privado_ou_interno.applicable_accessibilities = internal, private
+dotnet_naming_symbols.campo_privado_ou_interno.required_modifiers = 
+
+# Naming styles
+
+dotnet_naming_style.começa_com_i.required_prefix = I
+dotnet_naming_style.começa_com_i.required_suffix = 
+dotnet_naming_style.começa_com_i.word_separator = 
+dotnet_naming_style.começa_com_i.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.underline_pascal_case.required_prefix = _
+dotnet_naming_style.underline_pascal_case.required_suffix = 
+dotnet_naming_style.underline_pascal_case.word_separator = 
+dotnet_naming_style.underline_pascal_case.capitalization = camel_case
+csharp_indent_labels = one_less_than_current
+csharp_using_directive_placement = outside_namespace:warning
+csharp_prefer_simple_using_statement = true:warning
+csharp_prefer_braces = false:warning
+csharp_style_namespace_declarations = block_scoped:silent
+csharp_style_prefer_method_group_conversion = true:warning
+csharp_style_prefer_top_level_statements = true:suggestion
+csharp_style_prefer_primary_constructors = true:suggestion
+csharp_prefer_system_threading_lock = true:suggestion
+csharp_style_expression_bodied_methods = true:warning
+csharp_style_expression_bodied_constructors = true:warning
+csharp_style_expression_bodied_operators = false:warning
+csharp_style_expression_bodied_properties = true:warning
+csharp_style_expression_bodied_indexers = true:warning
+csharp_style_expression_bodied_accessors = true:warning
+csharp_style_expression_bodied_lambdas = true:warning
+csharp_style_expression_bodied_local_functions = true:warning
+
+# CS8600: Converting null literal or possible null value to non-nullable type.
+dotnet_diagnostic.CS8600.severity = none
+
+# CS8603: Possible null reference return.
+dotnet_diagnostic.CS8603.severity = none
+
+[*.vb]
+#### Naming styles ####
+
+# Naming rules
+
+dotnet_naming_rule.interface_should_be_begins_with_i.severity = suggestion
+dotnet_naming_rule.interface_should_be_begins_with_i.symbols = interface
+dotnet_naming_rule.interface_should_be_begins_with_i.style = begins_with_i
+
+dotnet_naming_rule.types_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.non_field_members_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.non_field_members_should_be_pascal_case.symbols = non_field_members
+dotnet_naming_rule.non_field_members_should_be_pascal_case.style = pascal_case
+
+# Symbol specifications
+
+dotnet_naming_symbols.interface.applicable_kinds = interface
+dotnet_naming_symbols.interface.applicable_accessibilities = public, friend, private, protected, protected_friend, private_protected
+dotnet_naming_symbols.interface.required_modifiers = 
+
+dotnet_naming_symbols.types.applicable_kinds = class, struct, interface, enum
+dotnet_naming_symbols.types.applicable_accessibilities = public, friend, private, protected, protected_friend, private_protected
+dotnet_naming_symbols.types.required_modifiers = 
+
+dotnet_naming_symbols.non_field_members.applicable_kinds = property, event, method
+dotnet_naming_symbols.non_field_members.applicable_accessibilities = public, friend, private, protected, protected_friend, private_protected
+dotnet_naming_symbols.non_field_members.required_modifiers = 
+
+# Naming styles
+
+dotnet_naming_style.begins_with_i.required_prefix = I
+dotnet_naming_style.begins_with_i.required_suffix = 
+dotnet_naming_style.begins_with_i.word_separator = 
+dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+[*.{cs,vb}]
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+tab_width = 4
+indent_size = 4
+end_of_line = crlf
+dotnet_style_coalesce_expression = true:warning
+dotnet_style_null_propagation = true:warning
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
+dotnet_style_prefer_auto_properties = true:warning
+dotnet_style_object_initializer = true:warning
+dotnet_style_collection_initializer = true:warning
+dotnet_style_prefer_simplified_boolean_expressions = true:warning
+dotnet_style_prefer_conditional_expression_over_assignment = true:suggestion
+dotnet_style_prefer_conditional_expression_over_return = true:suggestion
+dotnet_style_explicit_tuple_names = true:warning
+dotnet_style_prefer_inferred_tuple_names = true:warning
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:warning
+dotnet_style_prefer_compound_assignment = true:warning
+dotnet_style_prefer_simplified_interpolation = true:suggestion

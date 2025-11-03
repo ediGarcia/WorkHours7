@@ -1,0 +1,791 @@
+﻿<Window x:Class="WorkHours7.Views.CalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WorkHours7.Views"
+        xmlns:viewModels="clr-namespace:WorkHours7.ViewModels"
+        xmlns:models="clr-namespace:WorkHours7.Models"
+        xmlns:controls="clr-namespace:WorkHours7.Controls"
+        xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        xmlns:converters="clr-namespace:WorkHours7.Converters"
+        xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:workHours7="clr-namespace:WorkHours7"
+        mc:Ignorable="d"
+        Title="Work Hours 7" Height="510" Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        x:Name="Root">
+    <behaviors:Interaction.Triggers>
+        <behaviors:EventTrigger
+            EventName="Closing">
+            <behaviors:InvokeCommandAction
+                Command="{Binding SaveChanges}" />
+        </behaviors:EventTrigger>
+    </behaviors:Interaction.Triggers>
+    <Window.DataContext>
+        <viewModels:CalendarViewModel />
+    </Window.DataContext>
+    <Grid
+        Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition
+                Height="Auto"/>
+            <RowDefinition
+                Height="Auto"/>
+            <RowDefinition />
+            <RowDefinition
+                Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border
+            Grid.Row="0"
+            Background="{StaticResource AccentBrush}"
+            CornerRadius="5, 5, 0, 0"
+            Padding="5">
+            <Border.Resources>
+                <Style
+                    TargetType="controls:RoundedButton"
+                    BasedOn="{StaticResource MainButton}">
+                    <Setter
+                        Property="CornerRadius"
+                        Value="15" />
+                    <Setter
+                        Property="Height"
+                        Value="30" />
+                    <Setter
+                        Property="Padding"
+                        Value="0" />
+                    <Setter
+                        Property="Width"
+                        Value="30" />
+                </Style>
+            </Border.Resources>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition
+                        Width="Auto" />
+                    <ColumnDefinition />
+                    <ColumnDefinition
+                        Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <controls:RoundedButton
+                    Grid.Column="0"
+                    Command="{Binding GoToPreviousMonth}"
+                    HorizontalAlignment="Left"
+                    ToolTip="Previous month">
+                    <Path
+                        Data="M28,14L18,24L28,34V14Z"
+                        Fill="White"
+                        Margin="-15, -13, 5, 1" />
+                </controls:RoundedButton>
+                <TextBlock
+                    Grid.Column="1"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="{Binding SelectedMonth, StringFormat='{}MMMM yyyy' }"
+                    TextAlignment="Center" />
+                <controls:RoundedButton
+                    Grid.Column="2"
+                    Command="{Binding GoToNextMonth}"
+                    HorizontalAlignment="Left"
+                    ToolTip="Next month">
+                    <Path
+                        Data="M20,34L30,24L20,14V34Z"
+                        Fill="White"
+                        Margin="-10, -12, 5, 1" />
+                </controls:RoundedButton>
+            </Grid>
+        </Border>
+
+        <Border
+            Grid.Row="1"
+            BorderBrush="LightGray"
+            BorderThickness="1, 0, 1, 0"
+            Padding="0, 0, 0, 5">
+            <UniformGrid
+                Columns="8">
+                <UniformGrid.Resources>
+                    <Style
+                        TargetType="TextBlock">
+                        <Setter
+                            Property="FontWeight"
+                            Value="Bold" />
+                        <Setter
+                            Property="Foreground"
+                            Value="{StaticResource AccentBrush}" />
+                        <Setter
+                            Property="TextAlignment"
+                            Value="Center" />
+                    </Style>
+                </UniformGrid.Resources>
+                <TextBlock 
+                    Text="Sunday" />
+                <TextBlock
+                    Text="Monday" />
+                <TextBlock
+                    Text="Tuesday" />
+                <TextBlock
+                    Text="Wednesday" />
+                <TextBlock
+                    Text="Thursday" />
+                <TextBlock
+                    Text="Friday" />
+                <TextBlock
+                    Text="Saturday" />
+                <TextBlock
+                    Foreground="#666"
+                    Text="Summary" />
+            </UniformGrid>
+        </Border>
+
+        <Border
+            Grid.Row="2"
+            BorderBrush="LightGray"
+            BorderThickness="1, 0, 1, 1"
+            VerticalAlignment="Top">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition
+                        Width="7*"/>
+                    <ColumnDefinition
+                        Width="1*" />
+                </Grid.ColumnDefinitions>
+                <ItemsControl
+                    x:Name="ItcCalendar"
+                    Grid.Column="0"
+                    ItemsSource="{Binding MonthEntries}"
+                    Margin="0, 0, 0, 10"
+                    >
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid
+                                Columns="7" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate
+                            DataType="{x:Type models:TimeEntry}">
+                            <Border
+                                x:Name="BrdContainer"
+                                CornerRadius="5"
+                                Padding="5">
+                                <Border.Style>
+                                    <Style
+                                        TargetType="Border">
+                                        <Setter
+                                            Property="Background"
+                                            Value="Transparent" />
+
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Value="True">
+                                                <DataTrigger.Binding>
+                                                    <MultiBinding
+                                                        Converter="{StaticResource EqualsConverter}">
+                                                        <MultiBinding.Bindings>
+                                                            <Binding
+                                                                Path="Date" />
+                                                            <Binding
+                                                                Source="{x:Static system:DateTime.Today}" />
+                                                        </MultiBinding.Bindings>
+                                                    </MultiBinding>
+                                                </DataTrigger.Binding>
+                                                <Setter
+                                                    Property="Background"
+                                                    Value="{StaticResource AccentLightBrush}" />
+                                            </DataTrigger>
+
+                                            <DataTrigger
+                                                Value="False">
+                                                <DataTrigger.Binding>
+                                                    <MultiBinding
+                                                        Converter="{StaticResource EqualsConverter}">
+                                                        <MultiBinding.Bindings>
+                                                            <Binding
+                                                                Path="Date.Month" />
+                                                            <Binding
+                                                                Path="DataContext.SelectedMonth.Month"
+                                                                RelativeSource="{RelativeSource FindAncestor, AncestorType=local:CalendarWindow}"/>
+                                                        </MultiBinding.Bindings>
+                                                    </MultiBinding>
+                                                </DataTrigger.Binding>
+                                                <Setter
+                                                    Property="Opacity"
+                                                    Value=".3" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.Resources>
+                                        <converters:DateTimeToBrushConverter
+                                            x:Key="DateTimeToBrushConverter" />
+
+                                        <Style x:Key="CreditedTimeText"
+                                            TargetType="TextBlock">
+                                            <Setter
+                                                Property="Background"
+                                                Value="Transparent" />
+                                            <Setter
+                                                Property="FontSize"
+                                                Value="11" />
+                                            <Setter
+                                                Property="FontStyle"
+                                                Value="Italic" />
+                                            <Setter
+                                                Property="Foreground"
+                                                Value="{Binding Date, Converter={StaticResource DateTimeToBrushConverter}}" />
+                                            <Setter
+                                                Property="HorizontalAlignment"
+                                                Value="Center" />
+                                            <Setter
+                                                Property="Opacity"
+                                                Value=".5" />
+                                            <Setter
+                                                Property="ToolTip"
+                                                Value="Click to add credited time." />
+                                            <Setter
+                                                Property="VerticalAlignment"
+                                                Value="Center" />
+                                            <Setter
+                                                Property="Visibility"
+                                                Value="Hidden" />
+
+                                            <Style.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding IsMouseOver, ElementName=BrdContainer}"
+                                                    Value="True">
+                                                    <Setter
+                                                        Property="Visibility"
+                                                        Value="Visible" />
+                                                </DataTrigger>
+
+                                                <DataTrigger
+                                                    Value="True">
+                                                    <DataTrigger.Binding>
+                                                        <MultiBinding
+                                                            Converter="{StaticResource GreaterThanConverter}">
+                                                            <MultiBinding.Bindings>
+                                                                <Binding
+                                                                    Path="CreditedTime" />
+                                                                <Binding
+                                                                    Source="{x:Static system:TimeSpan.Zero}" />
+                                                            </MultiBinding.Bindings>
+                                                        </MultiBinding>
+                                                    </DataTrigger.Binding>
+                                                    <Setter
+                                                        Property="Visibility"
+                                                        Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Resources>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition
+                                            Height="Auto" />
+                                        <RowDefinition
+                                            Height="35" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        FontWeight="Bold"
+                                        Foreground="{Binding Date, Converter={StaticResource DateTimeToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        Text="{Binding Date, StringFormat='dd'}"
+                                        VerticalAlignment="Center" />
+
+                                    <Path
+                                        Grid.Row="0"
+                                        Data="M6.6,9H7.8V10.2H6.6V9M6.6,4.2H7.8V7.8H6.6V4.2M7.2,1.2C3.88,1.2 1.2,3.9 1.2,7.2A6,6 0 0,0 7.2,13.2A6,6 0 0,0 13.2,7.2A6,6 0 0,0 7.2,1.2M7.2,12A4.8,4.8 0 0,1 2.4,7.2A4.8,4.8 0 0,1 7.2,2.4A4.8,4.8 0 0,1 12,7.2A4.8,4.8 0 0,1 7.2,12Z"
+                                        Fill="{StaticResource AlertBrush}"
+                                        HorizontalAlignment="Right"
+                                        ToolTipService.InitialShowDelay="0">
+                                        <Path.ToolTip>
+                                            <StackPanel
+                                                Orientation="Horizontal">
+                                                <TextBlock
+                                                    Text="Last started time: " />
+                                                <TextBlock
+                                                    Text="{Binding LastUpdateTime, StringFormat='HH:mm'}" />
+                                            </StackPanel>
+                                            
+                                        </Path.ToolTip>
+                                        <Path.Style>
+                                            <Style
+                                                TargetType="Path"
+                                                BasedOn="{StaticResource {x:Type Path}}">
+                                                <Setter
+                                                    Property="Visibility"
+                                                    Value="{Binding IsTimerRunning, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Value="True">
+                                                        <DataTrigger.Binding>
+                                                            <MultiBinding
+                                                                Converter="{StaticResource EqualsConverter}">
+                                                                <MultiBinding.Bindings>
+                                                                    <Binding
+                                                                        Path="Date" />
+                                                                    <Binding
+                                                                        Source="{x:Static system:DateTime.Today}" />
+                                                                </MultiBinding.Bindings>
+                                                            </MultiBinding>
+                                                        </DataTrigger.Binding>
+
+                                                        <Setter
+                                                            Property="Visibility"
+                                                            Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Path.Style>
+                                        </Path>
+                                        <Grid 
+                                            Grid.Row="1">
+                                        <Grid.Style>
+                                            <Style
+                                                TargetType="Grid">
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Value="True">
+                                                        <DataTrigger.Binding>
+                                                            <MultiBinding
+                                                                Converter="{StaticResource EqualsConverter}">
+                                                                <MultiBinding.Bindings>
+                                                                    <Binding
+                                                                        Path="Date" />
+                                                                    <Binding
+                                                                        Source="{x:Static system:DateTime.Today}" />
+                                                                </MultiBinding.Bindings>
+                                                            </MultiBinding>
+                                                        </DataTrigger.Binding>
+                                                        <Setter
+                                                            Property="Visibility"
+                                                            Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
+                                        <StackPanel
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center">
+                                            <StackPanel.Style>
+                                                <Style
+                                                    TargetType="StackPanel">
+                                                    <Style.Triggers>
+                                                        <DataTrigger
+                                                            Binding="{Binding IsChecked, ElementName=CbxDecimalTime}"
+                                                            Value="True">
+                                                            <DataTrigger.EnterActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard
+                                                                        TargetProperty="Opacity">
+                                                                        <DoubleAnimation
+                                                                            Duration="{StaticResource DefaultAnimationDuration}"
+                                                                            To="0" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </DataTrigger.EnterActions>
+                                                            <DataTrigger.ExitActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard
+                                                                        TargetProperty="Opacity">
+                                                                        <DoubleAnimation
+                                                                            BeginTime="00:00:00.09375"
+                                                                            Duration="{StaticResource DefaultAnimationDuration}"
+                                                                            To="1" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </DataTrigger.ExitActions>
+                                                        </DataTrigger>
+
+                                                        <Trigger
+                                                            Property="Opacity"
+                                                            Value="0">
+                                                            <Setter
+                                                                Property="Visibility"
+                                                                Value="Collapsed" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <controls:TimePicker 
+                                                Foreground="{Binding Date, Converter={StaticResource DateTimeToBrushConverter}}"
+                                                Value="{Binding WorkedTime}">
+                                                <controls:TimePicker.Style>
+                                                    <Style
+                                                        TargetType="controls:TimePicker"
+                                                        BasedOn="{StaticResource {x:Type controls:TimePicker}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger
+                                                                Value="True">
+                                                                <DataTrigger.Binding>
+                                                                    <MultiBinding
+                                                                        Converter="{StaticResource GreaterThanConverter}">
+                                                                        <Binding
+                                                                            Path="Date" />
+                                                                        <Binding
+                                                                            Source="{x:Static system:DateTime.Today}" />
+                                                                    </MultiBinding>
+                                                                </DataTrigger.Binding>
+                                                                <Setter
+                                                                    Property="IsEnabled"
+                                                                    Value="False" />
+                                                                <Setter
+                                                                    Property="BorderThickness"
+                                                                    Value="0" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </controls:TimePicker.Style>
+                                            </controls:TimePicker>
+                                            <controls:RoundedToggleButton
+                                                x:Name="TgbCreditedTime"
+                                                Background="Transparent"
+                                                HorizontalAlignment="Center"
+                                                Padding="0"
+                                                VerticalAlignment="Center">
+                                                <TextBlock
+                                                    Text="{Binding CreditedTime, Converter={StaticResource TimeSpanToStringConverter}}">
+                                                    <TextBlock.Style>
+                                                        <Style
+                                                            TargetType="TextBlock"
+                                                            BasedOn="{StaticResource CreditedTimeText}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger
+                                                                    Binding="{Binding IsChecked, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:RoundedToggleButton}}"
+                                                                    Value="True">
+                                                                    <Setter
+                                                                        Property="TextDecorations"
+                                                                        Value="Baseline" />
+                                                                    <Setter
+                                                                        Property="Visibility"
+                                                                        Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger
+                                                                    Binding="{Binding IsMouseOver, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:RoundedToggleButton}}"
+                                                                    Value="True">
+                                                                    <Setter
+                                                                        Property="TextDecorations"
+                                                                        Value="Baseline" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </controls:RoundedToggleButton>
+                                            <Popup
+                                                IsOpen="{Binding IsChecked, ElementName=TgbCreditedTime}"
+                                                Placement="MousePoint"
+                                                PopupAnimation="Fade"
+                                                StaysOpen="False">
+                                                <Border
+                                                    Margin="5"
+                                                    Style="{StaticResource PopupBorder}">
+                                                    <StackPanel>
+                                                        <TextBlock
+                                                            FontSize="13"
+                                                            FontWeight="Bold"
+                                                            HorizontalAlignment="Center"
+                                                            Text="Credited Time"/>
+                                                        <TextBlock
+                                                            Margin="0, 2, 0, 10"
+                                                            Text="Non-productive time to be&#10;considered for balance&#10;calculation:" />
+                                                        <RadioButton
+                                                            x:Name="RdbNone"
+                                                            Command="{Binding DataContext.ZeroCreditedTime, ElementName=Root}"
+                                                            CommandParameter="{Binding }"
+                                                            Content="None">
+                                                            <RadioButton.Style>
+                                                                <Style
+                                                                    TargetType="RadioButton"
+                                                                    BasedOn="{StaticResource {x:Type RadioButton}}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger
+                                                                            Value="True">
+                                                                            <DataTrigger.Binding>
+                                                                                <MultiBinding
+                                                                                    Converter="{StaticResource EqualsConverter}">
+                                                                                    <MultiBinding.Bindings>
+                                                                                        <Binding
+                                                                                            Mode="OneTime"
+                                                                                            Path="CreditedTime" />
+                                                                                        <Binding
+                                                                                            Source="{x:Static system:TimeSpan.Zero}" />
+                                                                                    </MultiBinding.Bindings>
+                                                                                </MultiBinding>
+                                                                            </DataTrigger.Binding>
+                                                                            <Setter
+                                                                                Property="IsChecked"
+                                                                                Value="True" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </RadioButton.Style>
+                                                        </RadioButton>
+                                                        <RadioButton
+                                                            x:Name="RdbPartTime"
+                                                            Command="{Binding DataContext.SetPartTimeCreditedTime, ElementName=Root}"
+                                                            CommandParameter="{Binding }"
+                                                            Content="Part-time"
+                                                            Margin="0, 5, 0, 0">
+                                                            <RadioButton.Style>
+                                                                <Style
+                                                                    TargetType="RadioButton"
+                                                                    BasedOn="{StaticResource {x:Type RadioButton}}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger
+                                                                            Value="True">
+                                                                            <DataTrigger.Binding>
+                                                                                <MultiBinding
+                                                                                    Converter="{StaticResource EqualsConverter}">
+                                                                                    <MultiBinding.Bindings>
+                                                                                        <Binding
+                                                                                            Mode="OneTime"
+                                                                                            Path="CreditedTime" />
+                                                                                        <Binding
+                                                                                            Source="{x:Static workHours7:Constants.PartTime}" />
+                                                                                    </MultiBinding.Bindings>
+                                                                                </MultiBinding>
+                                                                            </DataTrigger.Binding>
+                                                                            <Setter
+                                                                                Property="IsChecked"
+                                                                                Value="True" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </RadioButton.Style>
+                                                        </RadioButton>
+                                                        <RadioButton
+                                                            x:Name="RdbFullDay"
+                                                            Command="{Binding DataContext.SetFullDayCreditedTime, ElementName=Root}"
+                                                            CommandParameter="{Binding }"
+                                                            Content="Day off/Holiday"
+                                                            Margin="0, 5, 0, 0">
+                                                            <RadioButton.Style>
+                                                                <Style
+                                                                    TargetType="RadioButton"
+                                                                    BasedOn="{StaticResource {x:Type RadioButton}}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger
+                                                                            Value="True">
+                                                                            <DataTrigger.Binding>
+                                                                                <MultiBinding
+                                                                                    Converter="{StaticResource EqualsConverter}">
+                                                                                    <MultiBinding.Bindings>
+                                                                                        <Binding
+                                                                                            Mode="OneTime"
+                                                                                            Path="CreditedTime" />
+                                                                                        <Binding
+                                                                                            Source="{x:Static workHours7:Constants.FullDayTime}" />
+                                                                                    </MultiBinding.Bindings>
+                                                                                </MultiBinding>
+                                                                            </DataTrigger.Binding>
+                                                                            <Setter
+                                                                                Property="IsChecked"
+                                                                                Value="True" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </RadioButton.Style>
+                                                        </RadioButton>
+                                                        <RadioButton
+                                                            x:Name="RdbCustomCreditedTime"
+                                                            Margin="0, 5, 0, 0">
+                                                            <RadioButton.Style>
+                                                                <Style
+                                                                    TargetType="RadioButton"
+                                                                    BasedOn="{StaticResource {x:Type RadioButton}}">
+                                                                    <Style.Triggers>
+                                                                        <MultiDataTrigger>
+                                                                            <MultiDataTrigger.Conditions>
+                                                                                <Condition
+                                                                                    Binding="{Binding IsChecked, ElementName=RdbNone, Mode=OneTime}"
+                                                                                    Value="False" />
+                                                                                <Condition
+                                                                                    Binding="{Binding IsChecked, ElementName=RdbPartTime, Mode=OneTime}"
+                                                                                    Value="False" />
+                                                                                <Condition
+                                                                                    Binding="{Binding IsChecked, ElementName=RdbFullDay, Mode=OneTime}"
+                                                                                    Value="False" />
+                                                                            </MultiDataTrigger.Conditions>
+                                                                            <Setter
+                                                                                Property="IsChecked"
+                                                                                Value="True" />
+                                                                        </MultiDataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </RadioButton.Style>
+                                                            <RadioButton.Content>
+                                                                <controls:TimePicker
+                                                                    IsEnabled="{Binding IsChecked, ElementName=RdbCustomCreditedTime}"
+                                                                    Value="{Binding CreditedTime}" />
+                                                            </RadioButton.Content>
+                                                        </RadioButton>
+                                                    </StackPanel>
+                                                </Border>
+                                            </Popup>
+                                        </StackPanel>
+                                        <StackPanel
+                                            Opacity="0">
+                                            <StackPanel.Resources>
+                                                <converters:TimeSpanToStringConverter
+                                                    x:Key="TimeSpanToDecimalStringConverter"
+                                                    FormatAsDecimal="True" />
+                                            </StackPanel.Resources>
+                                            <StackPanel.Style>
+                                                <Style
+                                                    TargetType="StackPanel">
+                                                    <Setter
+                                                        Property="Visibility"
+                                                        Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger
+                                                            Binding="{Binding IsChecked, ElementName=CbxDecimalTime}"
+                                                            Value="True">
+                                                            <DataTrigger.EnterActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard
+                                                                        TargetProperty="Opacity">
+                                                                        <DoubleAnimation
+                                                                            BeginTime="00:00:00.09375"
+                                                                            Duration="{StaticResource DefaultAnimationDuration}"
+                                                                            To="1" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </DataTrigger.EnterActions>
+                                                            <DataTrigger.ExitActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard
+                                                                        TargetProperty="Opacity">
+                                                                        <DoubleAnimation
+                                                                            Duration="{StaticResource DefaultAnimationDuration}"
+                                                                            To="0" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </DataTrigger.ExitActions>
+                                                        </DataTrigger>
+
+                                                        <Trigger
+                                                            Property="Opacity"
+                                                            Value="0">
+                                                            <Setter
+                                                                Property="Visibility"
+                                                                Value="Collapsed" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock
+                                                Foreground="{Binding Date, Converter={StaticResource DateTimeToBrushConverter}}"
+                                                HorizontalAlignment="Center"
+                                                Margin="0, 1.5"
+                                                Text="{Binding WorkedTime, Converter={StaticResource TimeSpanToDecimalStringConverter}}"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                Style="{StaticResource CreditedTimeText}"
+                                                Text="{Binding CreditedTime, Converter={StaticResource TimeSpanToDecimalStringConverter}, StringFormat='{}+{0}'}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <ProgressBar
+                                        Grid.Row="1"
+                                        BorderThickness="0"
+                                        Height="3"
+                                        IsIndeterminate="True"
+                                        VerticalAlignment="Center"
+                                        Width="50">
+                                        <ProgressBar.Style>
+                                            <Style
+                                                TargetType="ProgressBar">
+                                                <Setter
+                                                    Property="Visibility"
+                                                    Value="Collapsed" />
+
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Value="True">
+                                                        <DataTrigger.Binding>
+                                                            <MultiBinding
+                                                                Converter="{StaticResource EqualsConverter}">
+                                                                <MultiBinding.Bindings>
+                                                                    <Binding
+                                                                        Path="Date" />
+                                                                    <Binding
+                                                                        Source="{x:Static system:DateTime.Today}" />
+                                                                </MultiBinding.Bindings>
+                                                            </MultiBinding>
+                                                        </DataTrigger.Binding>
+                                                        <Setter
+                                                            Property="Visibility"
+                                                            Value="Visible" />
+                                                    </DataTrigger>
+
+                                                    <Trigger
+                                                        Property="Opacity"
+                                                        Value="0">
+                                                        <Setter
+                                                            Property="Visibility"
+                                                            Value="Collapsed" />
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ProgressBar.Style>
+                                    </ProgressBar>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ItemsControl
+                    Grid.Column="1"
+                    Height="{Binding ActualHeight, ElementName=ItcCalendar}"
+                    ItemsSource="{Binding WeeklySummary}"
+                    >
+                    <ItemsControl.Resources>
+                        <converters:TimeSpanToStringConverter
+                            x:Key="TimeSpanToStringConverter"
+                            ShowPositiveSign="False" />
+                    </ItemsControl.Resources>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid
+                                Columns="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate
+                            DataType="{x:Type system:TimeSpan}">
+                            <Border
+                                Height="50"
+                                Padding="0, 0, 0, 6">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Text="{Binding Converter={StaticResource TimeSpanToStringConverter}}"
+                                    VerticalAlignment="Center" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+
+        <CheckBox
+            x:Name="CbxDecimalTime"
+            Grid.Row="3"
+            Content="Show decimal values"
+            HorizontalAlignment="Left" />
+
+        <controls:RoundedButton
+            Grid.Row="3"
+            Content="Go to today"
+            Command="{Binding GoToToday}"
+            HorizontalAlignment="Right"
+            Style="{StaticResource MainButton}" />
+    </Grid>
+</Window>
