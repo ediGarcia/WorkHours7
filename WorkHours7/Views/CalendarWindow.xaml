@@ -12,7 +12,7 @@
         xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:workHours7="clr-namespace:WorkHours7"
         mc:Ignorable="d"
-        Title="Work Hours 7" Height="510" Width="600"
+        Title="Work Hours 7" Height="530" Width="600"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         x:Name="Root">
@@ -146,6 +146,23 @@
             BorderThickness="1, 0, 1, 1"
             VerticalAlignment="Top">
             <Grid>
+                <Grid.Resources>
+                    <Storyboard
+                        x:Key="ConcealAnimation"
+                        TargetProperty="Opacity">
+                        <DoubleAnimation
+                            Duration="{StaticResource DefaultAnimationDuration}"
+                            To="0" />
+                    </Storyboard>
+                    <Storyboard
+                        x:Key="DelayedRevealAnimation"
+                        TargetProperty="Opacity">
+                        <DoubleAnimation
+                            BeginTime="00:00:00.09375"
+                            Duration="{StaticResource DefaultAnimationDuration}"
+                            To="1" />
+                    </Storyboard>
+                </Grid.Resources>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition
                         Width="7*"/>
@@ -382,25 +399,12 @@
                                                             Binding="{Binding IsChecked, ElementName=CbxDecimalTime}"
                                                             Value="True">
                                                             <DataTrigger.EnterActions>
-                                                                <BeginStoryboard>
-                                                                    <Storyboard
-                                                                        TargetProperty="Opacity">
-                                                                        <DoubleAnimation
-                                                                            Duration="{StaticResource DefaultAnimationDuration}"
-                                                                            To="0" />
-                                                                    </Storyboard>
-                                                                </BeginStoryboard>
+                                                                <BeginStoryboard
+                                                                    Storyboard="{StaticResource ConcealAnimation}" />
                                                             </DataTrigger.EnterActions>
                                                             <DataTrigger.ExitActions>
-                                                                <BeginStoryboard>
-                                                                    <Storyboard
-                                                                        TargetProperty="Opacity">
-                                                                        <DoubleAnimation
-                                                                            BeginTime="00:00:00.09375"
-                                                                            Duration="{StaticResource DefaultAnimationDuration}"
-                                                                            To="1" />
-                                                                    </Storyboard>
-                                                                </BeginStoryboard>
+                                                                <BeginStoryboard
+                                                                    Storyboard="{StaticResource DelayedRevealAnimation}" />
                                                             </DataTrigger.ExitActions>
                                                         </DataTrigger>
 
@@ -649,25 +653,12 @@
                                                             Binding="{Binding IsChecked, ElementName=CbxDecimalTime}"
                                                             Value="True">
                                                             <DataTrigger.EnterActions>
-                                                                <BeginStoryboard>
-                                                                    <Storyboard
-                                                                        TargetProperty="Opacity">
-                                                                        <DoubleAnimation
-                                                                            BeginTime="00:00:00.09375"
-                                                                            Duration="{StaticResource DefaultAnimationDuration}"
-                                                                            To="1" />
-                                                                    </Storyboard>
-                                                                </BeginStoryboard>
+                                                                <BeginStoryboard
+                                                                    Storyboard="{StaticResource DelayedRevealAnimation}" />
                                                             </DataTrigger.EnterActions>
                                                             <DataTrigger.ExitActions>
-                                                                <BeginStoryboard>
-                                                                    <Storyboard
-                                                                        TargetProperty="Opacity">
-                                                                        <DoubleAnimation
-                                                                            Duration="{StaticResource DefaultAnimationDuration}"
-                                                                            To="0" />
-                                                                    </Storyboard>
-                                                                </BeginStoryboard>
+                                                                <BeginStoryboard
+                                                                    Storyboard="{StaticResource ConcealAnimation}" />
                                                             </DataTrigger.ExitActions>
                                                         </DataTrigger>
 
@@ -764,10 +755,61 @@
                             <Border
                                 Height="50"
                                 Padding="0, 0, 0, 6">
-                                <TextBlock
-                                    HorizontalAlignment="Center"
-                                    Text="{Binding Converter={StaticResource TimeSpanToStringConverter}}"
-                                    VerticalAlignment="Center" />
+                                <Grid>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        Text="{Binding Converter={StaticResource TimeSpanToStringConverter}}"
+                                        VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style
+                                                TargetType="TextBlock"
+                                                BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsChecked, ElementName=CbxDecimalTime}"
+                                                        Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard
+                                                                Storyboard="{StaticResource ConcealAnimation}" />
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <BeginStoryboard
+                                                                Storyboard="{StaticResource DelayedRevealAnimation}" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        Text="{Binding TotalHours, StringFormat='{}0.00'}"
+                                        VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style
+                                                TargetType="TextBlock"
+                                                BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                <Setter
+                                                    Property="Opacity"
+                                                    Value="0" />
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsChecked, ElementName=CbxDecimalTime}"
+                                                        Value="True">
+                                                        <DataTrigger.EnterActions>
+                                                            <BeginStoryboard
+                                                                Storyboard="{StaticResource DelayedRevealAnimation}" />
+                                                        </DataTrigger.EnterActions>
+                                                        <DataTrigger.ExitActions>
+                                                            <BeginStoryboard
+                                                                Storyboard="{StaticResource ConcealAnimation}" />
+                                                        </DataTrigger.ExitActions>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                            </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
